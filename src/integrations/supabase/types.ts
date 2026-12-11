@@ -27,6 +27,7 @@ export type Database = {
           success: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_code?: string | null
@@ -62,6 +63,7 @@ export type Database = {
           run_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -95,6 +97,7 @@ export type Database = {
           payload_hash: string
           processed_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -123,6 +126,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -162,6 +166,7 @@ export type Database = {
           total_runs: number
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_provider?: string | null
           avatar_url?: string | null
@@ -192,6 +197,7 @@ export type Database = {
           user_id: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           endpoint: string
           id?: string
@@ -220,6 +226,7 @@ export type Database = {
           state: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_key: string
           action_type: string
@@ -270,6 +277,7 @@ export type Database = {
           syntax_check: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_diagnosis?: Json | null
           ai_model_used?: string | null
@@ -318,6 +326,7 @@ export type Database = {
           source: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id?: string | null
@@ -359,7 +368,9 @@ export type Database = {
           status: string
           updated_at: string
           user_id: string
+          usage_json: Json | null
         }
+        ComputedFields: "usage_json"
         Insert: {
           created_at?: string
           cycle_end?: string | null
@@ -406,6 +417,7 @@ export type Database = {
           output_correct: string | null
           run_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -491,8 +503,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      cleanup_old_rate_limits: { Args: never; Returns: undefined }
-      cleanup_old_runs: { Args: never; Returns: undefined }
+      cleanup_old_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_runs: { Args: Record<PropertyKey, never>; Returns: undefined }
       expire_subscription_if_due: {
         Args: { _user_id: string }
         Returns: undefined
@@ -559,7 +574,12 @@ export type Database = {
       }
       single_test_limit: { Args: { _plan: string }; Returns: number }
       usage_json: {
-        Args: { _sub: Database["public"]["Tables"]["subscriptions"]["Row"] }
+        Args: {
+          _sub: Omit<
+            Database["public"]["Tables"]["subscriptions"]["Row"],
+            Database["public"]["Tables"]["subscriptions"]["ComputedFields"]
+          >
+        }
         Returns: Json
       }
       verify_run_action: {
