@@ -1,0 +1,3 @@
+# Visitor-growth follow-up — 2026-12-11
+
+Before a broad promotion, address the plan-limit safeguards flagged in the latest security review; then make `/` a public product page with a visible signup action. Neither step has been approved or built. Baseline: 5 visits in 2026-12-04–2026-12-11, 20 visits in 2026-11-14–2026-12-11, 1 profile created in the last 28 days, and no debugging runs recorded in the last 28 days. The public homepage currently redirects to login, and the hosted backend is healthy. After the page is published, compare signup completions and weekly diagnosed runs; page-view counts alone are not conversions. No visitor identity or cause can be inferred from these counts.
